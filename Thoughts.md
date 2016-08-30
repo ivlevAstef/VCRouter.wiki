@@ -8,15 +8,36 @@
 
 # Обдумывание синтаксиса
 
-seque1 = UIViewController.push(UIViewController)
-seque1_1 = UIViewController.pop()
-seque1_2 = UIViewController.popTo(UIViewController)
+```Swift
+let segue1: Segue<VC1, VC2, Type> = UIViewController.push(UIViewController)
+let segue1_1 = UIViewController.pop()
+let segue1_2 = UIViewController.popTo(UIViewController)
 
-seque2 = UIViewController.present(UIViewController)
-seque2_1 = UIViewController.dismiss()
+let segue2 = UIViewController.present(UIViewController)
+let segue2_1 = UIViewController.dismiss()
 
-seque3 = UIViewController.show(UIViewController)
-seque4 = UIViewController.showDetails(UIViewController)
+let segue3 = UIViewController.show(UIViewController)
+let segue4 = UIViewController.showDetails(UIViewController)
 
-seque5 = UIViewController.showContent(UIViewController)
-seque6 = UIViewController.addContent(UIViewController)
+let segue5 = UIViewController.showContent(UIViewController)
+let segue6 = UIViewController.addContent(UIViewController)
+
+addAction(SegueAction(For: seque1, setup: {vc, action in vc.action1 = action}, call: { vc in vc.setup() })
+addAction(SegueAction<Int, String>(For: seque2, setup: {vc, action in vc.action1 = action}, call: { vc, p1, p2 in vc.setup(p1, p2: p2) })
+addAction(SegueAction(For: seque3, setup: {vc, action in vc.action1 = action})
+```
+
+```Swift
+class UIViewController: UIViewController {
+  var action1: SegueAction!
+  var action2: SegueAction<Int, String>!
+
+  func setup() {
+  }
+
+  func click() {
+    action1.perform()
+    action2.perform(10, "text")
+  }
+}
+```
