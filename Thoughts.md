@@ -23,8 +23,8 @@ let segue5 = UIViewController.showContent(UIViewController)
 let segue6 = UIViewController.addContent(UIViewController)
 
 addAction(SegueAction(For: seque1, setup: {vc, action in vc.action1 = action}, call: { vc in vc.setup() })
-addAction(SegueAction<Int, String>(For: seque2, setup: {vc, action in vc.action1 = action}, call: { vc, p1, p2 in vc.setup(p1, p2: p2) })
-addAction(SegueAction(For: seque3, setup: {vc, action in vc.action1 = action})
+addAction(SegueAction<Int, String>(For: seque2, setup: {vc, action in vc.action2 = action}, call: { vc, p1, p2 in vc.setup(p1, p2: p2) })
+addAction(SegueAction(For: seque3, setup: {vc, action in vc.action3 = action})
 ```
 
 ```Swift
