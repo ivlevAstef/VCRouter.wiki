@@ -10,14 +10,16 @@
 
 ```Swift
 class Router: VCRouter {
-  init() {
-    ViewController1.push(ViewController2) // Segue<VC1, VC2, Type>
-      .add(action: { vc, action in vc.action1 = action },
-      initializer: { vc, p1, p2 in 
-         vc.value1 = p1
-         vc.value2 = p2
-      })
+  init(fabrica: (UIViewController.Type) -> (UIViewController?)) {
+    super.init(fabrica)
 
+    ViewController1.push(ViewController2) // Segue<VC1, VC2, Type>
+    .add(action: { vc, action in 
+      vc.action1 = action 
+    }, initializer: { vc, p1, p2 in 
+      vc.value1 = p1
+      vc.value2 = p2
+    })
   }
 }
 ```
