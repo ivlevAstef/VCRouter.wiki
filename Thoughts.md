@@ -9,6 +9,18 @@
 # Обдумывание синтаксиса
 
 ```Swift
+class Router: VCRouter {
+  init() {
+    ViewController1.push(ViewController2) // Segue<VC1, VC2, Type>
+      .add(action: { vc, action in vc.action1 = action },
+      initializer: { vc, p1, p2 in 
+         vc.value1 = p1
+         vc.value2 = p2
+      })
+
+  }
+}
+
 let segue1: Segue<VC1, VC2, Type> = UIViewController.push(UIViewController)
 let segue1_1 = UIViewController.pop()
 let segue1_2 = UIViewController.popTo(UIViewController)
