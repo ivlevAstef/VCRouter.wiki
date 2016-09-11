@@ -20,7 +20,8 @@ class Router: VCRouter {
 
   }
 }
-
+```
+```Swift
 let segue1: Segue<VC1, VC2, Type> = UIViewController.push(UIViewController)
 let segue1_1 = UIViewController.pop()
 let segue1_2 = UIViewController.popTo(UIViewController)
