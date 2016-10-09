@@ -75,7 +75,19 @@ public final class VCRouter {
   push() -> VCPushSegue0
 }
 
-public final class VCPushSegue0 {
+public protocol VCSegue0 {
+  func perform()
+}
+
+public final class VCAction0 {
+  init(segue: VCSegue0)
+  func perform()
+}
+
+public class VCPushSegueBase {
+}
+
+public final class VCPushSegue0: VCPushSegueBase, VCSegue0 {
   public func from<VC: UIViewController>(_ vc: VC.Type, _ injector: (vc: VC, action: VCAction0) -> ()) -> VCPushSegue0
   public func to<VC: UIViewController>(_ vc: VC.Type, _ initializer: ((vc: VC) -> ())? = nil) -> VCPushSegue0
 }
