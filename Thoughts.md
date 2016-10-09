@@ -56,3 +56,54 @@ class UIViewController: UIViewController {
   }
 }
 ```
+
+
+# Обдумывание синтаксиса2
+
+```Swift
+public protocol VCFabric {
+  func newBy(type: UIViewController.Type) -> UIViewController?
+}
+
+public final class VCFabricByMethod: VCFabric {
+  init(byMethod method: (UIViewController.Type) -> (UIViewController?))
+  ...
+}
+
+public final class VCRouter {
+  init(fabric: VCFabric, navigation: UINagivationController) // потом изучение и использование других
+  push() -> VCPushSegue0
+}
+
+public final class VCPushSegue0 {
+  public func from<VC: UIViewController>(_ vc: VC.Type, _ injector: (vc: VC, action: VCAction0) -> ()) -> VCPushSegue0
+  public func to<VC: UIViewController>(_ vc: VC.Type, _ initializer: ((vc: VC) -> ())? = nil) -> VCPushSegue0
+}
+
+public extension VCRouter {
+  push<Arg1>(withParams: Arg1.Type) -> VCPushSegue1<Arg1>
+  push<Arg1, Arg2>(withParams: Arg1.Type, Arg2.Type) -> VCPushSegue2<Arg1, Arg2>
+}
+
+
+/// Usage:
+
+public class YourRouter: VCRouter {
+  func setup() {
+    push()
+      .from(VC1.self) { vc, action in vc.action = action }
+      .to(VC2.self)
+    
+    pop()
+     .from(VC1.self) { vc, action in vc.action = action }
+     //to?
+
+    context(withParams: Int.self)
+     .on(VC1.self) { vc, action in vc.action = action }
+     .set(VC2.self) { vc, p2 in vc.param = p1 }
+     // add
+
+    //+ show, on, to
+  }
+}
+```
